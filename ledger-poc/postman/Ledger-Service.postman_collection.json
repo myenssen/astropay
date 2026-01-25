@@ -1,0 +1,103 @@
+{
+  "info": {
+    "name": "Ledger Service API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Transfer Money",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idempotencyKey\": \"{{$randomUUID}}\",\n  \"sourceUserId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"destinationUserId\": \"987fcdeb-51a2-43f7-8d9e-1234567890ab\",\n  \"amount\": 100.00,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transfers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "transfers"]
+        }
+      }
+    },
+    {
+      "name": "Transfer Money - Idempotency Test",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idempotencyKey\": \"test-idempotency-001\",\n  \"sourceUserId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"destinationUserId\": \"987fcdeb-51a2-43f7-8d9e-1234567890ab\",\n  \"amount\": 50.00,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transfers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "transfers"]
+        }
+      }
+    },
+    {
+      "name": "Transfer - Insufficient Balance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"idempotencyKey\": \"{{$randomUUID}}\",\n  \"sourceUserId\": \"123e4567-e89b-12d3-a456-426614174000\",\n  \"destinationUserId\": \"987fcdeb-51a2-43f7-8d9e-1234567890ab\",\n  \"amount\": 999999.00,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transfers",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "transfers"]
+        }
+      }
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/actuator/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["actuator", "health"]
+        }
+      }
+    },
+    {
+      "name": "Prometheus Metrics",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/actuator/prometheus",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["actuator", "prometheus"]
+        }
+      }
+    }
+  ]
+}
