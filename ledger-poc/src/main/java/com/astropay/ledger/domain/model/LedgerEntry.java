@@ -17,12 +17,4 @@ public class LedgerEntry {
     BigDecimal amount;
     BigDecimal balanceAfter;
     Instant createdAt;
-    
-    public boolean isDebit() {
-        return entryType == EntryType.DEBIT;
-    }
-    
-    public boolean isCredit() {
-        return entryType == EntryType.CREDIT;
-    }
 }
